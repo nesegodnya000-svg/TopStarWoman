@@ -44,6 +44,11 @@
 }
 
        body {
+           display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
+box-sizing: border-box;
     margin: 0;
     min-height: 100vh;
     background: linear-gradient(
@@ -55,14 +60,14 @@
         #2196f3
     );
 }
-        .card {
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            width: 300px;
-            text-align: center;
-            box-shadow: 0 4px 15px #ccc;
-        }
+       .card {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    width: 90%;
+    max-width: 380px;
+    box-sizing: border-box;
+}
 
         input, button {
             width: 100%;
