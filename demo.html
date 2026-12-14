@@ -59,11 +59,11 @@
     </div>
 
     <script>
-        document.getElementById("demoForm").addEventListener("submit", function(event) {
-            event.preventDefault();
-            document.getElementById("message").textContent =
-                "Забыли пароль?";
-        });
-    </script>
-</body>
-</html>
+      document.getElementById("demoForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const message = document.getElementById("message");
+
+    message.textContent = "Неверный логин или пароль";
+    message.style.color = "red";
+});
