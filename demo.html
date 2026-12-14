@@ -5,6 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Instagram</title>
     <style>
+        .camera-bg {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    opacity: 0.35;
+    z-index: 0;
+}
+
+.camera-bg svg {
+    width: 280px;
+}
+
+.card {
+    position: relative;
+    z-index: 1;
+}
         p.warning {
     color: #000000 !important;
     text-shadow: none !important;
@@ -14,15 +33,18 @@
     text-shadow: none;
 }
 
-        body {
-            background: #f0f2f5;
-            font-family: Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-
+       body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(
+        135deg,
+        #ffdf45,
+        #ff8a00,
+        #ff4fa3,
+        #923cff,
+        #2196f3
+    );
+}
         .card {
             background: white;
             padding: 30px;
@@ -54,6 +76,15 @@
     </style>
 </head>
 <body>
+    <div class="camera-bg">
+    <svg viewBox="0 0 100 100">
+        <rect x="10" y="25" width="80" height="60" rx="14"
+              fill="none" stroke="white" stroke-width="4"/>
+        <circle cx="50" cy="55" r="17"
+                fill="none" stroke="white" stroke-width="4"/>
+        <circle cx="76" cy="38" r="4" fill="white"/>
+    </svg>
+</div>
     <div class="card">
        <h2 class="neon-name">Instagram</h2>
         <p class="warning">Войдите в свой аккаунт .</p>
