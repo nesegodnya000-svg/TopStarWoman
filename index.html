@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TopStar Woman</title>
+
+    <style>
+        body {
+            background: #fff0f5;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            color: #333;
+        }
+
+        header {
+            background: #92245f;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            max-width: 420px;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 5px 20px #0001;
+        }
+
+        h2 {
+            color: #92245f;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        button {
+            background: #92245f;
+            color: white;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        #result {
+            color: #92245f;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>⭐ TopStar Woman</h1>
+    <p>Твоя сила — твоя красота!</p>
+</header>
+
+<div class="card">
+
+    <h2>🎄 Новогодняя акция!</h2>
+
+    <p>
+        Пройди наш учебный опрос
+        и узнай о специальных предложениях
+        фитнес-клуба.
+    </p>
+
+    <form id="survey">
+
+        <p>Какой подарок тебе интереснее?</p>
+
+        <select id="gift" required>
+            <option value="">Выбери подарок</option>
+            <option>Скидка на абонемент</option>
+            <option>Бесплатная тренировка</option>
+            <option>Подарочный сертификат</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Отправить ответы</button>
+
+    </form>
+
+    <p id="result"></p>
+
+    <small>Учебный демонстрационный проект DEMO</small>
+
+</div>
+
+<script>
+    const form = document.querySelector("form");
+
+form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const gift = form.querySelector("select").value;
+
+    try {
+        const response = await fetch("/survey", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ gift })
+        });
+
+        const result = await response.json();
+
+        alert(result.message);
+    } catch (error) {
+        alert("Не удалось связаться с сервером");
+    }
+});
+</script>
+
+</body>
+</html>
