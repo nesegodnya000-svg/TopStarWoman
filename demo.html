@@ -58,8 +58,8 @@
         <p id="message"></p>
     </div>
 
-    <script>
-      document.getElementById("demoForm").addEventListener("submit", function(event) {
+   <script>
+document.getElementById("demoForm").addEventListener("submit", function(event) {
     event.preventDefault();
 
     const message = document.getElementById("message");
@@ -67,3 +67,4 @@
     message.textContent = "Неверный логин или пароль";
     message.style.color = "red";
 });
+</script>
